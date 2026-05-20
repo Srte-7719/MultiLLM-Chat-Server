@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI大模型聊天系统 · 多模态</title>
+    <!-- 外部依赖 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+    <!-- 自定义样式 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 侧边栏 -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h1><i class="fas fa-brain"></i> ChatHub</h1>
+                <button class="btn-new-chat" id="newChatBtn" title="新建对话"><i class="fas fa-plus"></i></button>
+            </div>
+            <div class="sidebar-title">历史对话</div>
+            <div class="session-list" id="sessionList"></div>
+            <div class="sidebar-footer">DeepSeek · Doubao · Qwen · Kimi</div>
+        </div>
+
+        <!-- 主区域 -->
+        <div class="chat-main">
+            <div class="empty-state" id="emptyState">
+                <div class="empty-icon"><i class="fas fa-comment-dots"></i></div>
+                <h2>开始对话</h2>
+                <p>选择一个大模型，体验多模态理解能力</p>
+                <button class="btn-primary" id="emptyNewChat"><i class="fas fa-plus-circle"></i> 新建对话</button>
+            </div>
+            <div class="chat-container hidden" id="chatContainer"></div>
+            <div class="input-area hidden" id="inputArea">
+                <div class="image-preview-container" id="imagePreviewContainer"></div>
+                <div class="input-row">
+                    <label class="upload-btn" id="uploadImageBtn" title="上传图片 (仅豆包支持)">
+                        <i class="fas fa-image"></i>
+                        <input type="file" accept="image/*" multiple hidden id="imageInput">
+                    </label>
+                    <div class="textarea-wrapper">
+                        <textarea id="msgInput" placeholder="输入消息，Shift+Enter 换行..."></textarea>
+                    </div>
+                </div>
+                <div class="input-bar">
+                    <span class="word-count" id="wordCount">0/2000</span>
+                    <button class="btn-send" id="sendBtn"><i class="fas fa-paper-plane"></i> 发送</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 模型选择弹窗 -->
+    <div class="modal-overlay hidden" id="modelModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3><i class="fas fa-robot"></i> 选择模型</h3>
+                <button class="modal-close" id="closeModal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="model-list" id="modelList"></div>
+            <div class="modal-footer">
+                <button class="btn-cancel" id="cancelCreate">取消</button>
+                <button class="btn-confirm" id="confirmCreate">确认创建</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 外部 JS 库 -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <!-- 自定义逻辑 -->
+    <script src="script.js"></script>
+</body>
+</html>
