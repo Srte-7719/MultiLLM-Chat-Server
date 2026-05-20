@@ -48,7 +48,7 @@ namespace ai_chat_server {
             LOG_INFO("成功加载本地模型: {}", m_config.ollamaModel.modelName);
         }
 
-        // 4. 初始化 SDK（和测试代码逻辑完全一致）
+        // 4. 初始化 SDK
         if (!m_chatSDK->InitModels(modelConfigs)) {
             LOG_ERR("ChatSDK 初始化失败！请检查 API Key、Endpoint 或网络连接");
             return;
